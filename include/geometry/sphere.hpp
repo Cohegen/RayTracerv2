@@ -7,11 +7,20 @@
 
 class sphere:public hittable{
     public:
-      sphere(const point3& static_center,double radius,shared_ptr<material>mat):center(static_center,Vec3(0,0,0)),radius(std::fmax(0,radius)),mat(mat){}
+      sphere(const point3& static_center,double radius,shared_ptr<material>mat):center(static_center,Vec3(0,0,0)),radius(std::fmax(0,radius)),mat(mat){
+        auto rvec = Vec3(radius,radius,radius);
+        bbox = aabb(static_center-rvec,static_center+rvec);
+      }
 
       //moving sphere
       sphere(const point3& center1,const point3& center2,double radius,shared_ptr<material>mat)
-      : center(center1,center2-center1),radius(std::fmax(0,radius)),mat(mat){}
+      : center(center1,center2-center1),radius(std::fmax(0,radius)),mat(mat){
+
+        auto rvec = Vec3(radius,radius,radius);
+        aabb box1(center.at(0)-rvec,center.at(0)+rvec);
+        aabb box2(center.at(1)-rvec,center.at(1)+rvec);
+        bbox = aabb(box1,box2);
+      }
       bool hit(const ray& r, interval ray_t, hit_record& rec) const override{
         point3 current_center = center.at(r.time());
         Vec3 oc = current_center - r.origin();
@@ -43,6 +52,8 @@ class sphere:public hittable{
 
         return true;
       }
+
+      aabb bounding_box()const override {return bbox;}
     private:
       //sphere center
       ray  center;
@@ -51,4 +62,5 @@ class sphere:public hittable{
       double radius;
 
       shared_ptr<material> mat;
+      aabb bbox;
 };

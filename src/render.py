@@ -98,5 +98,5 @@ if __name__ == "__main__":
     render(
         "main",
         "output/image.ppm",
-        "output/pic21.png"
+        "output/pic22.png"
     )

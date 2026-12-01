@@ -27,11 +27,16 @@ inline double random_double(){
    return distribution(generator);
 }
 
+
+
 inline double random_double(double min,double max){
     //returns a random real in [min,max]
     return min + (max-min)*random_double();
 }
-
+inline int random_int(int min,int max)
+{
+    return int(random_double(min,max+1));
+}
 // Common Headers
 
 #include "color.hpp"

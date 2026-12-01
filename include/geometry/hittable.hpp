@@ -1,5 +1,6 @@
 #pragma once
-
+#include "math/vector.hpp"
+#include "math/aabb.hpp"
 
 class material;
 
@@ -23,4 +24,5 @@ class hittable{
     public:
       virtual ~hittable() = default;
       virtual bool hit(const ray& r,interval ray_t,hit_record& rec) const = 0;
+      virtual aabb bounding_box() const =0;
 };
