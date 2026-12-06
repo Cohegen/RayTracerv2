@@ -55,7 +55,7 @@ class image_texture:public texture
        color value(double u,double v,const point3& p)const override
        {
          
-         if(image.height(),<=0)return color(0,1,1);
+         if(image.height()<=0)return color(0,1,1);
 
          //clamp input textures to [0,1] x[1,0]
          u = interval(0,1).clamp(u);
