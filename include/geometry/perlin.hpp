@@ -20,7 +20,7 @@ class perlin
         auto j = int(4*p.y())&255;
         auto k = int(4*p.z())&255;
 
-        return randfloat(perm_x[i]^perm_y[j]^perm_z[k]);
+        return randfloat[perm_x[i]^perm_y[j]^perm_z[k]];
        }
 
        private:
